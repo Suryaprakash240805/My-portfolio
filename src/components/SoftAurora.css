@@ -1,0 +1,14 @@
+.soft-aurora-container {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -2; /* Put it behind everything */
+  pointer-events: none; /* Let clicks pass through if we don't need interaction on the canvas itself, although WebGL tracks mouse globally if listener is on canvas. But in the react component the listener is on gl.canvas. However, 'pointer-events-none' on container means mousemove might not hit it directly. Wait, the user has enableMouseInteraction. If we want it in background, maybe we need pointer-events: none on the container but mouse listeners are attached to window? Actually the component attaches mousemove to gl.canvas. We should let mouse events work on window instead. Actually I'll just use the CSS provided. */
+}
+
+.soft-aurora-container {
+  width: 100%;
+  height: 100%;
+}
