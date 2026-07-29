@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Menu, X, Sun, Moon, FileText, Download, Sparkles } from 'lucide-react';
+import { Menu, X, Sun, Moon, FileText, Download, Sparkles, Maximize, Minimize } from 'lucide-react';
 import { PERSONAL_INFO } from '../data';
 
 interface NavbarProps {
@@ -12,6 +12,7 @@ export default function Navbar({ onDownloadCV }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [isFullscreen, setIsFullscreen] = useState(false);
 
   // Nav endpoints
   const menuItems = [
@@ -48,8 +49,30 @@ export default function Navbar({ onDownloadCV }: NavbarProps) {
       document.documentElement.classList.add('light');
     }
 
-    return () => window.removeEventListener('scroll', handleScroll);
+    const handleFullscreenChange = () => {
+      setIsFullscreen(!!document.fullscreenElement);
+    };
+    document.addEventListener('fullscreenchange', handleFullscreenChange);
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      document.removeEventListener('fullscreenchange', handleFullscreenChange);
+    };
   }, []);
+
+  const toggleFullscreen = async () => {
+    try {
+      if (!document.fullscreenElement) {
+        await document.documentElement.requestFullscreen();
+      } else {
+        if (document.exitFullscreen) {
+          await document.exitFullscreen();
+        }
+      }
+    } catch (err) {
+      console.error("Error attempting to toggle fullscreen:", err);
+    }
+  };
 
   const toggleTheme = () => {
     const nextTheme = theme === 'dark' ? 'light' : 'dark';
@@ -124,6 +147,19 @@ export default function Navbar({ onDownloadCV }: NavbarProps) {
           </div>
 
           <div className="flex items-center gap-3 border-l border-zinc-800 dark:border-zinc-800 light:border-zinc-200 pl-6">
+            {/* Fullscreen Toggle */}
+            <button
+              onClick={toggleFullscreen}
+              className="p-2.5 rounded-full bg-zinc-900/80 dark:bg-zinc-900/80 light:bg-white border border-white/10 dark:border-white/10 light:border-zinc-300 hover:border-cyan-500/40 hover:scale-105 transition-all cursor-pointer text-zinc-300 dark:text-zinc-300 light:text-zinc-700 focus:outline-none shadow-sm"
+              title={isFullscreen ? 'Exit Fullscreen' : 'Enter Fullscreen'}
+            >
+              {isFullscreen ? (
+                <Minimize className="w-4 h-4 text-cyan-400 drop-shadow-[0_0_6px_rgba(34,211,238,0.5)]" />
+              ) : (
+                <Maximize className="w-4 h-4 text-cyan-400 drop-shadow-[0_0_6px_rgba(34,211,238,0.5)]" />
+              )}
+            </button>
+
             {/* Theme Toggle */}
             <button
               onClick={toggleTheme}
@@ -148,6 +184,13 @@ export default function Navbar({ onDownloadCV }: NavbarProps) {
 
         {/* Mobile menu trigger */}
         <div className="flex items-center gap-3 md:hidden">
+          <button
+            onClick={toggleFullscreen}
+            className="p-2 rounded-full bg-zinc-900/80 dark:bg-zinc-900/80 light:bg-white border border-white/10 dark:border-white/10 light:border-zinc-300 text-cyan-400 focus:outline-none"
+          >
+            {isFullscreen ? <Minimize className="w-4 h-4" /> : <Maximize className="w-4 h-4" />}
+          </button>
+
           <button
             onClick={toggleTheme}
             className="p-2 rounded-full bg-zinc-900/80 dark:bg-zinc-900/80 light:bg-white border border-white/10 dark:border-white/10 light:border-zinc-300 text-zinc-300 dark:text-zinc-300 light:text-zinc-700 focus:outline-none"

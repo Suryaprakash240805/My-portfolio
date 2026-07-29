@@ -4,6 +4,17 @@ import ShinyText from './ShinyText';
 import { MousePointerClick } from 'lucide-react';
 
 export default function IntroScreen({ onEnter }: { onEnter: () => void }) {
+  const handleEnter = async () => {
+    try {
+      if (!document.fullscreenElement) {
+        await document.documentElement.requestFullscreen();
+      }
+    } catch (err) {
+      console.warn("Fullscreen request was blocked or failed:", err);
+    }
+    onEnter();
+  };
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-8 backdrop-blur-sm bg-black/10">
       <div className="flex flex-col md:flex-row items-center justify-center gap-12 md:gap-24 w-full max-w-7xl">
@@ -14,7 +25,7 @@ export default function IntroScreen({ onEnter }: { onEnter: () => void }) {
           animate={{ opacity: 1, x: 0, scale: 1 }}
           transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
           className="relative cursor-pointer group"
-          onClick={onEnter}
+          onClick={handleEnter}
         >
           {/* Avatar Frame */}
           <div className="w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 rounded-full p-2 bg-gradient-to-tr from-cyan-400 via-sky-500 to-purple-500 shadow-[0_0_80px_rgba(34,211,238,0.3)] group-hover:scale-105 group-hover:shadow-[0_0_120px_rgba(168,85,247,0.5)] transition-all duration-700 relative z-10">
@@ -52,7 +63,7 @@ export default function IntroScreen({ onEnter }: { onEnter: () => void }) {
           className="text-center md:text-left flex flex-col items-center md:items-start"
         >
           <div 
-            onClick={onEnter} 
+            onClick={handleEnter} 
             className="cursor-pointer transition-transform duration-500 hover:scale-[1.02]"
           >
             <h1 className="font-display font-extrabold text-7xl sm:text-8xl md:text-9xl lg:text-[10rem] tracking-tighter leading-none mb-6">
