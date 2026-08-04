@@ -142,18 +142,7 @@ export default function Hero({ onDownloadCV }: HeroProps) {
               {/* Soft pulsing halo */}
               <div className="absolute inset-0 rounded-full bg-cyan-400/20 blur-xl scale-125 animate-pulse-slow pointer-events-none" />
 
-              {/* Floating Telemetry Badge Left */}
-              <motion.div
-                animate={{ y: [0, -6, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                className="absolute -bottom-1 -left-12 px-3 py-1.5 rounded-xl bg-zinc-950/90 dark:bg-zinc-950/90 light:bg-white/95 border border-white/10 dark:border-white/10 light:border-zinc-300 shadow-xl backdrop-blur-md hidden sm:flex items-center gap-2 z-20"
-              >
-                <Cpu className="w-3.5 h-3.5 text-cyan-400" />
-                <div className="text-left font-mono text-[9px]">
-                  <div className="text-zinc-400 uppercase">NEURAL ENGINE</div>
-                  <div className="text-white dark:text-white light:text-zinc-900 font-bold">OPTIMAL</div>
-                </div>
-              </motion.div>
+
 
 
             </div>

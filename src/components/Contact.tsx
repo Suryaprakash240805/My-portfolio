@@ -92,15 +92,7 @@ export default function Contact() {
         
         {/* Section Heading */}
         <div className="flex flex-col items-center text-center mb-16">
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 dark:bg-cyan-500/10 light:bg-cyan-100 border border-cyan-500/20 text-cyan-400 dark:text-cyan-400 light:text-cyan-700 font-mono text-xs font-semibold uppercase tracking-widest mb-4"
-          >
-            <Radio className="w-3.5 h-3.5 animate-pulse text-cyan-400" />
-            <span>DIRECT TELEMETRY UPLINK</span>
-          </motion.div>
+
 
           <motion.h2
             initial={{ opacity: 0, y: 15 }}
@@ -118,10 +110,7 @@ export default function Contact() {
           {/* Left Column: Direct info block */}
           <div className="lg:col-span-5 flex flex-col justify-between space-y-8 h-full">
             <div className="space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-cyan-950/40 border border-cyan-500/30 font-mono text-xs text-cyan-400 font-bold uppercase tracking-widest">
-                <Terminal className="w-3.5 h-3.5 text-purple-400" />
-                <span>Direct Contact Mesh</span>
-              </div>
+
 
               <p className="font-sans text-sm md:text-base text-zinc-300 dark:text-zinc-300 light:text-zinc-700 leading-relaxed">
                 Ready to elevate your engineering capabilities? Initiate a direct transmission or coordinate via professional directories. Highly responsive for architectural consultations.
@@ -129,7 +118,20 @@ export default function Contact() {
 
               {/* Specific info nodes */}
               <div className="space-y-4 pt-4">
-                <motion.div whileHover={{ x: 6 }} className="glass-card-hover p-4 rounded-2xl bg-[#0e1117]/80 dark:bg-[#0e1117]/80 light:bg-white border border-white/10 dark:border-white/10 light:border-zinc-300 flex items-center gap-4 shadow-md">
+                <motion.div whileHover={{ x: 6 }} className="h-full">
+                  <BorderGlow
+                    edgeSensitivity={30}
+                    glowColor="40 80 80"
+                    backgroundColor="#0e1117"
+                    borderRadius={16}
+                    glowRadius={40}
+                    glowIntensity={1.7}
+                    coneSpread={25}
+                    animated={true}
+                    colors={['#c084fc', '#f472b6', '#38bdf8']}
+                    className="h-full w-full"
+                  >
+                  <div className="p-4 flex items-center gap-4 h-full">
                   <div className="p-3 rounded-xl bg-gradient-to-br from-cyan-500/10 to-purple-500/10 border border-cyan-500/30 text-cyan-400 shadow-sm flex-shrink-0">
                     <Mail className="w-5 h-5" />
                   </div>
@@ -144,9 +146,24 @@ export default function Contact() {
                       {PERSONAL_INFO.email}
                     </a>
                   </div>
+                  </div>
+                  </BorderGlow>
                 </motion.div>
 
-                <motion.div whileHover={{ x: 6 }} className="glass-card-hover p-4 rounded-2xl bg-[#0e1117]/80 dark:bg-[#0e1117]/80 light:bg-white border border-white/10 dark:border-white/10 light:border-zinc-300 flex items-center gap-4 shadow-md">
+                <motion.div whileHover={{ x: 6 }} className="h-full">
+                  <BorderGlow
+                    edgeSensitivity={30}
+                    glowColor="40 80 80"
+                    backgroundColor="#0e1117"
+                    borderRadius={16}
+                    glowRadius={40}
+                    glowIntensity={1.7}
+                    coneSpread={25}
+                    animated={true}
+                    colors={['#c084fc', '#f472b6', '#38bdf8']}
+                    className="h-full w-full"
+                  >
+                  <div className="p-4 flex items-center gap-4 h-full">
                   <div className="p-3 rounded-xl bg-gradient-to-br from-cyan-500/10 to-purple-500/10 border border-cyan-500/30 text-cyan-400 shadow-sm flex-shrink-0">
                     <Phone className="w-5 h-5" />
                   </div>
@@ -161,9 +178,24 @@ export default function Contact() {
                       {PERSONAL_INFO.phone}
                     </a>
                   </div>
+                  </div>
+                  </BorderGlow>
                 </motion.div>
 
-                <motion.div whileHover={{ x: 6 }} className="glass-card-hover p-4 rounded-2xl bg-[#0e1117]/80 dark:bg-[#0e1117]/80 light:bg-white border border-white/10 dark:border-white/10 light:border-zinc-300 flex items-center gap-4 shadow-md">
+                <motion.div whileHover={{ x: 6 }} className="h-full">
+                  <BorderGlow
+                    edgeSensitivity={30}
+                    glowColor="40 80 80"
+                    backgroundColor="#0e1117"
+                    borderRadius={16}
+                    glowRadius={40}
+                    glowIntensity={1.7}
+                    coneSpread={25}
+                    animated={true}
+                    colors={['#c084fc', '#f472b6', '#38bdf8']}
+                    className="h-full w-full"
+                  >
+                  <div className="p-4 flex items-center gap-4 h-full">
                   <div className="p-3 rounded-xl bg-gradient-to-br from-cyan-500/10 to-purple-500/10 border border-cyan-500/30 text-cyan-400 shadow-sm flex-shrink-0">
                     <MapPin className="w-5 h-5" />
                   </div>
@@ -175,6 +207,8 @@ export default function Contact() {
                       {PERSONAL_INFO.location}
                     </span>
                   </div>
+                  </div>
+                  </BorderGlow>
                 </motion.div>
               </div>
             </div>
@@ -261,7 +295,6 @@ export default function Contact() {
                     <MessageSquare className="w-4 h-4 text-purple-400" />
                     <span>Interactive Recruiter Portal</span>
                   </span>
-                  <span className="text-zinc-500 font-semibold">[SECURE_TLS_1.3]</span>
                 </div>
 
                 {/* Name fields */}

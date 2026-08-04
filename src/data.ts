@@ -200,7 +200,7 @@ export const ACHIEVEMENTS: AchievementItem[] = [
     id: "ach-1",
     title: "Hackathon Team Lead",
     organizer: "Microsoft-Partnered Hackathon",
-    year: "2024",
+    year: "2026",
     description: "Team Lead for a Microsoft-partnered hackathon at Alliance University. Built an AI-powered career mentoring platform to bridge the mentorship gap for students in Tier-2 and Tier-3 cities.",
     metric: "Mentor Platform"
   },
@@ -208,7 +208,7 @@ export const ACHIEVEMENTS: AchievementItem[] = [
     id: "ach-2",
     title: "AI Urban Planning Innovator",
     organizer: "AI & Geospatial Research",
-    year: "2024",
+    year: "2026",
     description: "Developed an AI-powered Urban Planning platform featuring a Human-in-the-Loop validation framework for reliable infrastructure planning in Tier-2 and Tier-3 cities.",
     metric: "Urban Planner"
   },

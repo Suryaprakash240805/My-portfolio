@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import { Award, ShieldCheck, ArrowUpRight, Terminal, CheckCircle2, Sparkles } from 'lucide-react';
+import BorderGlow from './BorderGlow';
 import { CERTIFICATIONS } from '../data';
 
 export default function Certifications() {
@@ -44,8 +45,21 @@ export default function Certifications() {
               viewport={{ once: true, margin: '-40px' }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
               whileHover={{ y: -6, scale: 1.02 }}
-              className="glass-card-hover p-6 sm:p-7 rounded-3xl bg-[#0e1117]/80 dark:bg-[#0e1117]/80 light:bg-white/95 border border-white/10 dark:border-white/10 light:border-zinc-300 flex flex-col justify-between min-h-[250px] shadow-xl select-none group relative overflow-hidden"
+              className="h-full"
             >
+              <BorderGlow
+                edgeSensitivity={30}
+                glowColor="40 80 80"
+                backgroundColor="#0e1117"
+                borderRadius={24}
+                glowRadius={40}
+                glowIntensity={1.7}
+                coneSpread={25}
+                animated={true}
+                colors={['#c084fc', '#f472b6', '#38bdf8']}
+                className="h-full w-full"
+              >
+              <div className="p-6 sm:p-7 flex flex-col justify-between min-h-[250px] select-none group relative overflow-hidden h-full">
               {/* Subtle cybernetic corner glow */}
               <div className="absolute -top-10 -right-10 w-24 h-24 bg-gradient-to-bl from-cyan-500/15 to-transparent rounded-full blur-xl group-hover:scale-150 transition-transform duration-500 pointer-events-none" />
 
@@ -95,6 +109,8 @@ export default function Certifications() {
                   <ArrowUpRight className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
                 </a>
               </div>
+              </div>
+              </BorderGlow>
             </motion.div>
           ))}
         </div>

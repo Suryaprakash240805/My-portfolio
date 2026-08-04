@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import { GraduationCap, Calendar, Star, Terminal, Sparkles, CheckCircle2 } from 'lucide-react';
+import BorderGlow from './BorderGlow';
 import { EDUCATION } from '../data';
 
 export default function Education() {
@@ -9,7 +10,7 @@ export default function Education() {
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-gradient-to-b from-cyan-500/10 via-purple-500/10 to-transparent rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-5xl mx-auto px-6 relative z-10">
-        
+
         {/* Section Title */}
         <div className="flex flex-col items-center text-center mb-16">
           <motion.div
@@ -45,9 +46,8 @@ export default function Education() {
               return (
                 <div
                   key={edu.id}
-                  className={`relative flex flex-col md:flex-row items-stretch ${
-                    isEven ? 'md:flex-row-reverse' : ''
-                  }`}
+                  className={`relative flex flex-col md:flex-row items-stretch ${isEven ? 'md:flex-row-reverse' : ''
+                    }`}
                 >
                   {/* Timeline Pulse Node */}
                   <div className="absolute left-[18px] md:left-1/2 top-6 transform -translate-x-1/2 z-10 flex items-center justify-center">
@@ -70,8 +70,20 @@ export default function Education() {
                     transition={{ duration: 0.6, ease: 'easeOut' }}
                     className="w-full md:w-[46%] pl-14 md:pl-0"
                   >
-                    <div className="glass-card-hover p-7 sm:p-8 rounded-3xl bg-[#0e1117]/80 dark:bg-[#0e1117]/80 light:bg-white/95 border border-white/10 dark:border-white/10 light:border-zinc-300 shadow-xl relative overflow-hidden group">
-                      
+                    <BorderGlow
+                      edgeSensitivity={30}
+                      glowColor="40 80 80"
+                      backgroundColor="#0e1117"
+                      borderRadius={24}
+                      glowRadius={40}
+                      glowIntensity={1.7}
+                      coneSpread={25}
+                      animated={true}
+                      colors={['#c084fc', '#f472b6', '#38bdf8']}
+                      className="h-full w-full"
+                    >
+                    <div className="p-7 sm:p-8 relative overflow-hidden group h-full">
+
                       {/* Subtle header bar */}
                       <div className="flex items-center justify-between pb-4 border-b border-white/5 dark:border-white/5 light:border-zinc-200 font-mono text-xs mb-4">
                         <div className="flex items-center gap-2 text-cyan-400 font-bold">
@@ -85,7 +97,7 @@ export default function Education() {
                       <h3 className="font-display font-bold text-xl sm:text-2xl text-white dark:text-white light:text-zinc-900 group-hover:text-cyan-300 transition-colors">
                         {edu.institution}
                       </h3>
-                      
+
                       <p className="font-mono text-xs sm:text-sm text-purple-400 dark:text-purple-400 light:text-purple-700 font-semibold mt-1.5 flex items-center gap-1.5">
                         <Sparkles className="w-3.5 h-3.5" />
                         <span>{edu.degree}</span>
@@ -112,6 +124,7 @@ export default function Education() {
                         ))}
                       </ul>
                     </div>
+                    </BorderGlow>
                   </motion.div>
                 </div>
               );

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Github, ExternalLink, Filter, HelpCircle, Layers, X, Search, Terminal, Sparkles, Cpu, ArrowUpRight } from 'lucide-react';
+import BorderGlow from './BorderGlow';
 import { PROJECTS } from '../data';
 import { ProjectItem } from '../types';
 
@@ -19,12 +20,12 @@ export default function Projects() {
 
   const filteredProjects = PROJECTS.filter((project) => {
     const matchesCategory = activeCategory === 'all' || project.category === activeCategory;
-    const matchesQuery = searchQuery === '' || 
+    const matchesQuery = searchQuery === '' ||
       project.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       project.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
       project.longDescription.toLowerCase().includes(searchQuery.toLowerCase()) ||
       project.technologies.some(tech => tech.toLowerCase().includes(searchQuery.toLowerCase()));
-    
+
     return matchesCategory && matchesQuery;
   });
 
@@ -35,7 +36,7 @@ export default function Projects() {
       <div className="absolute bottom-1/4 right-0 w-96 h-96 bg-purple-500/10 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
-        
+
         {/* Section Heading */}
         <div className="flex flex-col items-center text-center mb-14">
           <motion.div
@@ -69,11 +70,10 @@ export default function Projects() {
                 onClick={() => setActiveCategory(cat.id)}
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.98 }}
-                className={`px-5 py-3 rounded-xl text-xs font-mono font-bold tracking-wider cursor-pointer uppercase transition-all ${
-                  isActive
+                className={`px-5 py-3 rounded-xl text-xs font-mono font-bold tracking-wider cursor-pointer uppercase transition-all ${isActive
                     ? 'bg-gradient-to-r from-cyan-400 via-sky-400 to-purple-400 text-black shadow-[0_0_20px_rgba(34,211,238,0.35)] scale-105'
                     : 'bg-[#0e1117]/80 dark:bg-[#0e1117]/80 light:bg-white border border-white/10 dark:border-white/10 light:border-zinc-300 text-zinc-400 dark:text-zinc-400 light:text-zinc-700 hover:text-white dark:hover:text-white light:hover:text-cyan-700 hover:border-cyan-500/30'
-                }`}
+                  }`}
               >
                 {cat.label}
               </motion.button>
@@ -85,15 +85,15 @@ export default function Projects() {
         <div className="max-w-xl mx-auto mb-12 px-2 relative">
           <div className="relative group">
             <div className="absolute -inset-0.5 bg-gradient-to-r from-cyan-500 to-purple-500 rounded-2xl blur opacity-30 group-hover:opacity-70 transition duration-500" />
-            
+
             <div className="relative bg-[#0e1117] dark:bg-[#0e1117] light:bg-white rounded-2xl p-1.5 flex items-center border border-white/10 dark:border-white/10 light:border-zinc-300 shadow-xl">
               <div className="pl-3.5 pr-2 flex items-center gap-1.5 font-mono text-xs text-cyan-400 font-bold select-none border-r border-white/10 mr-2">
                 <Terminal className="w-4 h-4 text-purple-400" />
                 <span className="hidden sm:inline">filter:</span>
               </div>
-              
+
               <Search className="w-4 h-4 text-zinc-500 mr-2 flex-shrink-0" />
-              
+
               <input
                 type="text"
                 placeholder="Search technologies or keywords (e.g. PyTorch, FastAPI, Python)..."
@@ -144,9 +144,22 @@ export default function Projects() {
                   exit={{ opacity: 0, scale: 0.9 }}
                   transition={{ duration: 0.45 }}
                   whileHover={{ y: -8 }}
-                  className="glass-card-hover relative group flex flex-col justify-between overflow-hidden rounded-3xl bg-[#0e1117]/80 dark:bg-[#0e1117]/80 light:bg-white/95 border border-white/10 dark:border-white/10 light:border-zinc-300 shadow-xl select-none h-full min-h-[480px] cursor-pointer"
+                  className="h-full cursor-pointer"
                   onClick={() => setSelectedProject(project)}
                 >
+                  <BorderGlow
+                    edgeSensitivity={30}
+                    glowColor="40 80 80"
+                    backgroundColor="#0e1117"
+                    borderRadius={24}
+                    glowRadius={40}
+                    glowIntensity={1.7}
+                    coneSpread={25}
+                    animated={true}
+                    colors={['#c084fc', '#f472b6', '#38bdf8']}
+                    className="h-full w-full"
+                  >
+                  <div className="relative group flex flex-col justify-between overflow-hidden select-none h-full min-h-[480px]">
                   {/* Image Container with Hover Zoom and Telemetry Overlay */}
                   <div className="relative h-60 overflow-hidden border-b border-white/10 dark:border-white/10 light:border-zinc-200">
                     <img
@@ -154,7 +167,7 @@ export default function Projects() {
                       alt={project.title}
                       className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 brightness-[85%] group-hover:brightness-100"
                     />
-                    
+
                     {/* Gradient Overlay */}
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0e1117] via-transparent to-black/30 opacity-80 group-hover:opacity-60 transition-opacity" />
 
@@ -231,6 +244,8 @@ export default function Projects() {
                       </div>
                     </div>
                   </div>
+                  </div>
+                  </BorderGlow>
                 </motion.div>
               ))
             ) : (

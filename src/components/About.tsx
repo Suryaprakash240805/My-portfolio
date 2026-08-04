@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { motion } from 'motion/react';
 import { ShieldCheck, Cpu, Zap, HeartHandshake, Terminal, Activity, Sparkles, CheckCircle2 } from 'lucide-react';
 import { GlobalSpotlight, ParticleCard } from './MagicBento';
+import BorderGlow from './BorderGlow';
 import { PERSONAL_INFO, STATISTICS } from '../data';
 
 const STRENGTHS = [
@@ -78,19 +79,7 @@ export default function About() {
               <ParticleCard className="h-full w-full rounded-[14px]">
                 <div className="bg-[#0e1117]/90 dark:bg-[#0e1117]/90 light:bg-white/95 p-6 sm:p-8 rounded-[14px] space-y-6 relative">
                 
-                {/* Terminal Window Header */}
-                <div className="flex items-center justify-between pb-4 border-b border-white/5 dark:border-white/5 light:border-zinc-200 font-mono text-xs text-zinc-400">
-                  <div className="flex items-center gap-2">
-                    <span className="w-3 h-3 rounded-full bg-red-500/80 inline-block" />
-                    <span className="w-3 h-3 rounded-full bg-amber-500/80 inline-block" />
-                    <span className="w-3 h-3 rounded-full bg-emerald-500/80 inline-block" />
-                    <span className="ml-2 text-cyan-400 font-bold">sys://profile/overview.md</span>
-                  </div>
-                  <div className="flex items-center gap-1.5 text-emerald-400 font-semibold">
-                    <Activity className="w-3.5 h-3.5 animate-pulse" />
-                    <span>ONLINE</span>
-                  </div>
-                </div>
+
 
                 <div className="space-y-4">
                   <h3 className="font-display font-bold text-xl sm:text-2xl text-white dark:text-white light:text-zinc-900 flex items-center gap-2">
@@ -136,7 +125,19 @@ export default function About() {
                       whileHover={{ y: -4 }}
                       className="group"
                     >
-                      <ParticleCard className="h-full glass-card-hover p-5 rounded-2xl bg-[#0e1117]/60 dark:bg-[#0e1117]/60 light:bg-white/90 border border-white/5 dark:border-white/5 light:border-zinc-200 flex gap-4 shadow-md">
+                      <BorderGlow
+                        edgeSensitivity={30}
+                        glowColor="40 80 80"
+                        backgroundColor="#0e1117"
+                        borderRadius={16}
+                        glowRadius={40}
+                        glowIntensity={1.7}
+                        coneSpread={25}
+                        animated={true}
+                        colors={['#c084fc', '#f472b6', '#38bdf8']}
+                        className="h-full w-full"
+                      >
+                      <ParticleCard className="h-full p-5 flex gap-4">
                         <div className="flex-shrink-0">
                         <div className="p-3 rounded-xl bg-gradient-to-br from-cyan-500/10 to-purple-500/10 border border-cyan-500/20 text-cyan-400 group-hover:scale-110 group-hover:border-cyan-400 transition-all duration-300 shadow-inner">
                           <IconComp className="w-5 h-5 text-cyan-400" />
@@ -151,6 +152,7 @@ export default function About() {
                         </p>
                       </div>
                       </ParticleCard>
+                      </BorderGlow>
                     </motion.div>
                   );
                 })}
@@ -176,7 +178,19 @@ export default function About() {
                   whileHover={{ x: 6 }}
                   className="group relative overflow-visible"
                 >
-                  <ParticleCard className="glass-card-hover p-6 sm:p-7 rounded-2xl bg-[#0e1117]/80 dark:bg-[#0e1117]/80 light:bg-white/95 border border-white/10 dark:border-white/10 light:border-zinc-300 flex flex-col justify-between shadow-lg relative overflow-hidden h-full">
+                  <BorderGlow
+                    edgeSensitivity={30}
+                    glowColor="40 80 80"
+                    backgroundColor="#0e1117"
+                    borderRadius={16}
+                    glowRadius={40}
+                    glowIntensity={1.7}
+                    coneSpread={25}
+                    animated={true}
+                    colors={['#c084fc', '#f472b6', '#38bdf8']}
+                    className="h-full w-full"
+                  >
+                  <ParticleCard className="p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden h-full">
                     {/* Subtle background telemetry pattern */}
                   <div className="absolute -right-6 -top-6 w-28 h-28 bg-gradient-to-br from-cyan-500/10 to-purple-500/10 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-500 pointer-events-none" />
 
@@ -197,6 +211,7 @@ export default function About() {
                     {stat.description}
                   </p>
                   </ParticleCard>
+                  </BorderGlow>
                 </motion.div>
               ))}
             </div>

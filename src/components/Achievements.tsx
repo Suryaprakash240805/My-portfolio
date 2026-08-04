@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import { Trophy, Compass, Landmark, Flame, Terminal, Sparkles, Award } from 'lucide-react';
+import BorderGlow from './BorderGlow';
 import { ACHIEVEMENTS } from '../data';
 
 // Custom icons picker based on entry indexing
@@ -49,8 +50,21 @@ export default function Achievements() {
                 viewport={{ once: true, margin: '-50px' }}
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
                 whileHover={{ y: -6, scale: 1.02 }}
-                className="glass-card-hover p-7 sm:p-8 rounded-3xl bg-[#0e1117]/80 dark:bg-[#0e1117]/80 light:bg-white/95 border border-white/10 dark:border-white/10 light:border-zinc-300 shadow-xl flex items-start gap-5 group relative overflow-hidden"
+                className="h-full"
               >
+                <BorderGlow
+                  edgeSensitivity={30}
+                  glowColor="40 80 80"
+                  backgroundColor="#0e1117"
+                  borderRadius={24}
+                  glowRadius={40}
+                  glowIntensity={1.7}
+                  coneSpread={25}
+                  animated={true}
+                  colors={['#c084fc', '#f472b6', '#38bdf8']}
+                  className="h-full w-full"
+                >
+                <div className="p-7 sm:p-8 flex items-start gap-5 group relative overflow-hidden h-full">
                 {/* Subtle trophy glow in corner */}
                 <div className="absolute -top-12 -right-12 w-28 h-28 bg-gradient-to-bl from-purple-500/15 to-transparent rounded-full blur-xl group-hover:scale-150 transition-transform duration-500 pointer-events-none" />
 
@@ -94,6 +108,8 @@ export default function Achievements() {
                     </div>
                   )}
                 </div>
+                </div>
+                </BorderGlow>
               </motion.div>
             );
           })}
