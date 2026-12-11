@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { PERSONAL_INFO } from '../data';
 import ShinyText from './ShinyText';
+import HalftoneReveal from './HalftoneReveal';
 import { MousePointerClick } from 'lucide-react';
 
 export default function IntroScreen({ onEnter }: { onEnter: () => void }) {
@@ -16,19 +17,19 @@ export default function IntroScreen({ onEnter }: { onEnter: () => void }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-8 backdrop-blur-sm bg-black/10">
-      <div className="flex flex-col md:flex-row items-center justify-center gap-12 md:gap-24 w-full max-w-7xl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-6 sm:p-8 backdrop-blur-sm bg-black/10 overflow-y-auto">
+      <div className="flex flex-col lg:flex-row items-center justify-center gap-10 lg:gap-10 xl:gap-14 w-full max-w-[90rem] my-auto">
         
         {/* Left Side: Large Photo */}
         <motion.div
           initial={{ opacity: 0, x: -100, scale: 0.8 }}
           animate={{ opacity: 1, x: 0, scale: 1 }}
           transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-          className="relative cursor-pointer group"
+          className="relative cursor-pointer group shrink-0"
           onClick={handleEnter}
         >
           {/* Avatar Frame */}
-          <div className="w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 rounded-full p-2 bg-gradient-to-tr from-cyan-400 via-sky-500 to-purple-500 shadow-[0_0_80px_rgba(34,211,238,0.3)] group-hover:scale-105 group-hover:shadow-[0_0_120px_rgba(168,85,247,0.5)] transition-all duration-700 relative z-10">
+          <div className="w-52 h-52 sm:w-60 sm:h-60 lg:w-64 lg:h-64 xl:w-72 xl:h-72 rounded-full p-2 bg-gradient-to-tr from-cyan-400 via-sky-500 to-purple-500 shadow-[0_0_80px_rgba(34,211,238,0.3)] group-hover:scale-105 group-hover:shadow-[0_0_120px_rgba(168,85,247,0.5)] transition-all duration-700 relative z-10">
             <img
               src={PERSONAL_INFO.avatarUrl}
               alt="Enter Portfolio"
@@ -55,18 +56,18 @@ export default function IntroScreen({ onEnter }: { onEnter: () => void }) {
           </motion.div>
         </motion.div>
 
-        {/* Right Side: Name */}
+        {/* Center: Name */}
         <motion.div
-          initial={{ opacity: 0, x: 100 }}
-          animate={{ opacity: 1, x: 0 }}
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
-          className="text-center md:text-left flex flex-col items-center md:items-start"
+          className="text-center lg:text-left flex flex-col items-center lg:items-start mt-6 lg:mt-0"
         >
           <div 
             onClick={handleEnter} 
             className="cursor-pointer transition-transform duration-500 hover:scale-[1.02]"
           >
-            <h1 className="font-display font-extrabold text-7xl sm:text-8xl md:text-9xl lg:text-[10rem] tracking-tighter leading-none mb-6">
+            <h1 className="font-display font-extrabold text-6xl sm:text-7xl lg:text-[5.25rem] xl:text-[7rem] 2xl:text-[8.5rem] tracking-tighter leading-none mb-6">
               <ShinyText
                 text={PERSONAL_INFO.name.split(' ')[0]}
                 speed={2.5}
@@ -92,6 +93,41 @@ export default function IntroScreen({ onEnter }: { onEnter: () => void }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.8 }}
             className="w-32 h-1 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-full shadow-[0_0_15px_rgba(34,211,238,0.5)]" 
+          />
+        </motion.div>
+
+        {/* Right Side: Interactive HalftoneReveal Portrait */}
+        <motion.div
+          initial={{ opacity: 0, x: 100, scale: 0.92 }}
+          animate={{ opacity: 1, x: 0, scale: 1 }}
+          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.35 }}
+          className="w-64 h-64 sm:w-72 sm:h-72 lg:w-[280px] lg:h-[340px] xl:w-[360px] xl:h-[440px] 2xl:w-[420px] 2xl:h-[520px] shrink-0 relative rounded-3xl overflow-hidden border border-white/10 shadow-[0_0_60px_rgba(34,211,238,0.16)] bg-[#120f17]"
+          role="img"
+          aria-label={`Interactive halftone portrait of ${PERSONAL_INFO.name}`}
+        >
+          <HalftoneReveal
+            src={PERSONAL_INFO.avatarUrl}
+            mode="mono"
+            shape="dot"
+            cellSize={6}
+            angle={45}
+            inkColor="#f4f1ea"
+            paperColor="#120f17"
+            revealRadius={160}
+            dotScale={1}
+            contrast={1.1}
+            brightness={0}
+            invert={false}
+            roughness={0}
+            misregistration={0}
+            fit="contain"
+            accentColor="#ff4f2a"
+            softness={0.6}
+            linger={1.2}
+            reverse={false}
+            wander={false}
+            clickBurst
+            intro
           />
         </motion.div>
 
