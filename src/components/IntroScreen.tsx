@@ -3,7 +3,7 @@ import { PERSONAL_INFO } from '../data';
 import ShinyText from './ShinyText';
 import HalftoneReveal from './HalftoneReveal';
 // @ts-ignore
-import cutoutPortrait from '../assets/images/my-pic-cutout.png';
+import cutoutPortrait from '../assets/images/my-pic-cutout.webp';
 import { MousePointerClick } from 'lucide-react';
 
 export default function IntroScreen({ onEnter }: { onEnter: () => void }) {
