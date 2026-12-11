@@ -2,6 +2,8 @@ import { motion } from 'motion/react';
 import { PERSONAL_INFO } from '../data';
 import ShinyText from './ShinyText';
 import HalftoneReveal from './HalftoneReveal';
+// @ts-ignore
+import cutoutPortrait from '../assets/images/my-pic-cutout.png';
 import { MousePointerClick } from 'lucide-react';
 
 export default function IntroScreen({ onEnter }: { onEnter: () => void }) {
@@ -96,17 +98,17 @@ export default function IntroScreen({ onEnter }: { onEnter: () => void }) {
           />
         </motion.div>
 
-        {/* Right Side: Interactive HalftoneReveal Portrait */}
+        {/* Right Side: Interactive HalftoneReveal Portrait (borderless, blended into background) */}
         <motion.div
           initial={{ opacity: 0, x: 100, scale: 0.92 }}
           animate={{ opacity: 1, x: 0, scale: 1 }}
           transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.35 }}
-          className="w-64 h-64 sm:w-72 sm:h-72 lg:w-[280px] lg:h-[340px] xl:w-[360px] xl:h-[440px] 2xl:w-[420px] 2xl:h-[520px] shrink-0 relative rounded-3xl overflow-hidden border border-white/10 shadow-[0_0_60px_rgba(34,211,238,0.16)] bg-[#120f17]"
+          className="w-72 h-72 sm:w-80 sm:h-80 lg:w-[340px] lg:h-[340px] xl:w-[420px] xl:h-[420px] 2xl:w-[480px] 2xl:h-[480px] shrink-0 relative"
           role="img"
           aria-label={`Interactive halftone portrait of ${PERSONAL_INFO.name}`}
         >
           <HalftoneReveal
-            src={PERSONAL_INFO.avatarUrl}
+            src={cutoutPortrait}
             mode="mono"
             shape="dot"
             cellSize={6}
@@ -115,8 +117,8 @@ export default function IntroScreen({ onEnter }: { onEnter: () => void }) {
             paperColor="#120f17"
             revealRadius={160}
             dotScale={1}
-            contrast={1.1}
-            brightness={0}
+            contrast={1.25}
+            brightness={-0.08}
             invert={false}
             roughness={0}
             misregistration={0}
@@ -128,6 +130,7 @@ export default function IntroScreen({ onEnter }: { onEnter: () => void }) {
             wander={false}
             clickBurst
             intro
+            transparent
           />
         </motion.div>
 
