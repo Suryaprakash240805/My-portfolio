@@ -315,6 +315,7 @@ const MASK_SCALE = 0.5;
 export interface HalftoneRevealProps {
   src?: string;
   fit?: 'cover' | 'contain';
+  align?: 'center' | 'bottom';
   mode?: keyof typeof MODES;
   shape?: keyof typeof SHAPES;
   cellSize?: number;
@@ -425,6 +426,7 @@ const measureEdge = (context: CanvasRenderingContext2D, image: HTMLImageElement)
 const HalftoneReveal = ({
   src = DEFAULT_SRC,
   fit = 'cover',
+  align = 'center',
   mode = 'mono',
   shape = 'dot',
   cellSize = 6,
@@ -454,6 +456,7 @@ const HalftoneReveal = ({
   const wakeRef = useRef<(() => void) | null>(null);
   const settings = {
     fit,
+    align,
     mode: MODES[mode] ?? 0,
     shape: SHAPES[shape] ?? 0,
     cellSize: clamp(cellSize, 2, 80),
@@ -623,7 +626,8 @@ const HalftoneReveal = ({
       const scale = (s.fit === 'cover' ? Math.max : Math.min)(width / image.naturalWidth, height / image.naturalHeight);
       const w = image.naturalWidth * scale;
       const h = image.naturalHeight * scale;
-      return [(width - w) / 2, (height - h) / 2, w, h];
+      const y = s.align === 'bottom' ? height - h : (height - h) / 2;
+      return [(width - w) / 2, y, w, h];
     };
 
     let resizePending = false;
