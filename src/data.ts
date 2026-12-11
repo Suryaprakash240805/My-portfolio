@@ -9,6 +9,8 @@ import {
 } from './types';
 // @ts-ignore
 import avatarImage from './assets/images/my pic.jpeg';
+// @ts-ignore
+import phishshieldImage from './assets/images/phishshield-cover.jpg';
 
 export const PERSONAL_INFO = {
   name: "Surya Prakash",
@@ -34,9 +36,9 @@ export const STATISTICS: StatItem[] = [
   },
   {
     id: "projects",
-    value: "3 Advanced",
+    value: "4 Advanced",
     label: "Specialized Projects",
-    description: "End-to-end full-stack AI, LLM fine-tuning, and geo-data intelligence implementations."
+    description: "End-to-end full-stack AI, ML security, LLM fine-tuning, and geo-data intelligence implementations."
   },
   {
     id: "dsa",
@@ -110,6 +112,22 @@ export const SKILLS: SkillItem[] = [
 ];
 
 export const PROJECTS: ProjectItem[] = [
+  {
+    id: "proj-4",
+    title: "PhishShield — AI Phishing Website Detection & Risk Assessment",
+    description: "Built an offline machine learning system that detects phishing URLs using 15 lexical features, 0–100 risk scoring, and SHAP explainability inside an interactive Streamlit web app.",
+    longDescription: "Engineered an end-to-end, strictly offline phishing URL detection pipeline trained on 11,429 deduplicated URLs without live network, DNS, or WHOIS calls. Compared Logistic Regression, Decision Tree, Random Forest, and XGBoost via 5-fold stratified cross-validation, selecting a tuned Random Forest classifier (ROC-AUC 0.9242, 88.63% phishing recall at threshold 0.40) paired with SHAP TreeExplainer plain-English risk attribution and a WebGL-enhanced Streamlit dashboard.",
+    category: "ai",
+    technologies: ["Python", "Scikit-learn", "XGBoost", "SHAP", "Streamlit", "Pandas", "Joblib", "tldextract"],
+    imageUrl: phishshieldImage,
+    githubUrl: "https://github.com/Suryaprakash240805/PhishShield---Mini-Project",
+    achievements: [
+      "Designed an offline lexical feature extraction engine (15 URL features) shared consistently across training, evaluation, unit tests, and live predictions with zero external network calls.",
+      "Benchmarked 4 ML models across 9-feature and 15-feature suites using 5-fold stratified CV on 9,143 training URLs, achieving 0.9242 ROC-AUC and 88.63% phishing recall (threshold 0.40) on 2,286 held-out test URLs.",
+      "Integrated SHAP TreeExplainer for global feature importance and per-URL plain-English risk factor attribution alongside a 0–100 risk scoring band.",
+      "Built a multi-page dark-mode Streamlit web application featuring a real-time URL Scanner, Model Performance charts, SHAP Explainability views, and Scan History tracking."
+    ]
+  },
   {
     id: "proj-1",
     title: "AI-Driven Predictive Urban Planner with Expert Validation",
