@@ -19,15 +19,15 @@ export default function IntroScreen({ onEnter }: { onEnter: () => void }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col justify-end md:justify-center px-6 sm:px-10 md:px-10 lg:px-12 pt-8 pb-0 backdrop-blur-sm bg-black/10 overflow-y-auto overflow-x-hidden">
-      <div className="flex flex-col-reverse md:flex-row items-center md:items-end justify-center md:justify-between gap-8 md:gap-8 lg:gap-14 w-full max-w-7xl mx-auto md:h-full">
+    <div className="fixed inset-0 z-50 flex flex-col justify-end md:justify-center px-4 sm:px-8 md:pl-0 md:pr-10 lg:pr-16 pt-6 md:pt-0 pb-0 backdrop-blur-sm bg-black/10 overflow-y-auto overflow-x-hidden">
+      <div className="flex flex-col-reverse md:flex-row items-center md:items-end justify-center md:justify-between gap-6 md:gap-8 lg:gap-12 w-full max-w-[1600px] mx-auto md:h-full">
 
         {/* Left Side: Large Bottom-Anchored Interactive HalftoneReveal Portrait */}
         <motion.div
           initial={{ opacity: 0, x: -80, scale: 0.94 }}
           animate={{ opacity: 1, x: 0, scale: 1 }}
           transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-          className="w-full max-w-[440px] h-[44vh] sm:h-[50vh] md:w-[46vw] md:max-w-[780px] md:h-[88vh] lg:w-[48vw] lg:h-[90vh] shrink-0 relative md:self-end"
+          className="w-full max-w-[480px] h-[48vh] sm:h-[54vh] md:w-[52vw] md:max-w-[960px] md:h-[94vh] lg:w-[55vw] lg:h-[96vh] shrink-0 relative md:self-end"
           role="img"
           aria-label={`Interactive halftone portrait of ${PERSONAL_INFO.name}`}
         >
@@ -70,7 +70,7 @@ export default function IntroScreen({ onEnter }: { onEnter: () => void }) {
             onClick={handleEnter}
             className="cursor-pointer transition-transform duration-500 hover:scale-[1.02]"
           >
-            <h1 className="font-display font-extrabold text-6xl sm:text-7xl md:text-6xl lg:text-8xl xl:text-[9.5rem] tracking-tighter leading-none mb-6">
+            <h1 className="font-display font-extrabold text-6xl sm:text-7xl md:text-6xl lg:text-7xl xl:text-[8.25rem] 2xl:text-[9.5rem] tracking-tighter leading-none mb-6">
               <ShinyText
                 text={PERSONAL_INFO.name.split(' ')[0]}
                 speed={2.5}
