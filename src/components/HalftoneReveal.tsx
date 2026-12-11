@@ -68,6 +68,7 @@ uniform vec3 uMatte;
 uniform float uKey;
 uniform float uReverse;
 uniform float uIntro;
+uniform float uTransparent;
 uniform vec4 uBursts[4];
 uniform float uBurstWidth;
 out vec4 outColor;
@@ -231,9 +232,13 @@ void main() {
   float grow = smoothstep(0.0, 1.0, clamp((uIntro * 1.7 - delay) / 0.45, 0.0, 1.0));
 
   vec3 print = uPaper;
+  vec3 printRgb = uPaper;
+  float printAlpha = 1.0;
   if (uMode < 0.5) {
-    float k = dots(p, base, coverage(photo(center(p, base), lod, 0.5)), 0.0, grow);
-    print = mix(uPaper, uInk, k);
+    float kDot = dots(p, base, coverage(photo(center(p, base), lod, 0.5)), 0.0, grow);
+    print = mix(uPaper, uInk, kDot);
+    printRgb = uInk;
+    printAlpha = kDot;
   } else if (uMode < 1.5) {
     float second = base + 0.5236;
     float tA = coverage(photo(center(p, base), lod, 0.5));
@@ -245,6 +250,8 @@ void main() {
     } else {
       print = min(uPaper + uAccent * kB + uInk * kA, vec3(1.0));
     }
+    printAlpha = clamp(kA + kB, 0.0, 1.0);
+    printRgb = printAlpha > 0.001 ? clamp((uAccent * kB + uInk * kA) / printAlpha, 0.0, 1.0) : uInk;
   } else if (dot(uPaper, LUMA) > 0.5) {
     float ac = base - 0.5236;
     float am = base + 0.5236;
@@ -262,6 +269,8 @@ void main() {
     print *= mix(vec3(1.0), MAGENTA, km);
     print *= mix(vec3(1.0), YELLOW, ky);
     print *= mix(vec3(1.0), KEY, kk);
+    printRgb = print;
+    printAlpha = clamp(max(max(kc, km), max(ky, kk)), 0.0, 1.0);
   } else {
     float ar = base - 0.5236;
     float ag = base + 0.5236;
@@ -272,6 +281,8 @@ void main() {
     float kg = dots(p - drift, ag, plate(emit(sg.rgb).y, sg.a), 2.0, grow);
     float kb = dots(p, base, plate(emit(sb.rgb).z, sb.a), 3.0, grow);
     print = min(uPaper + RED * kr + GREEN * kg + BLUE * kb, vec3(1.0));
+    printAlpha = clamp(max(max(kr, kg), kb), 0.0, 1.0);
+    printRgb = min(RED * kr + GREEN * kg + BLUE * kb, vec3(1.0));
   }
 
   vec2 maskUv = vec2(p.x / uView.x, 1.0 - p.y / uView.y);
@@ -285,7 +296,13 @@ void main() {
   float k = smoothstep(r + w, r - w, d) * clamp(r / (w * 2.0), 0.0, 1.0);
   vec4 sharp = photo(p, 0.0, 0.0);
   vec3 real = mix(uPaper, sharp.rgb, sharp.a);
-  outColor = vec4(mix(print, real, k), 1.0);
+  if (uTransparent > 0.5) {
+    float outAlpha = mix(printAlpha, sharp.a, k);
+    vec3 outRgb = mix(printRgb, sharp.rgb, k);
+    outColor = vec4(outRgb, outAlpha);
+  } else {
+    outColor = vec4(mix(print, real, k), 1.0);
+  }
 }`;
 
 const MODES = { mono: 0, duotone: 1, color: 2 } as const;
@@ -318,6 +335,7 @@ export interface HalftoneRevealProps {
   wander?: boolean;
   clickBurst?: boolean;
   intro?: boolean;
+  transparent?: boolean;
   className?: string;
   style?: CSSProperties;
 }
@@ -427,6 +445,7 @@ const HalftoneReveal = ({
   wander = false,
   clickBurst = true,
   intro = true,
+  transparent = false,
   className = '',
   style
 }: HalftoneRevealProps) => {
@@ -454,7 +473,8 @@ const HalftoneReveal = ({
     reverse,
     wander,
     clickBurst,
-    intro
+    intro,
+    transparent
   };
   const settingsRef = useRef(settings);
   settingsRef.current = settings;
@@ -463,7 +483,8 @@ const HalftoneReveal = ({
     const container = containerRef.current;
     const canvas = canvasRef.current;
     const gl = canvas?.getContext('webgl2', {
-      alpha: false,
+      alpha: true,
+      premultipliedAlpha: false,
       antialias: false,
       depth: false,
       stencil: false,
@@ -510,6 +531,7 @@ const HalftoneReveal = ({
       'uKey',
       'uReverse',
       'uIntro',
+      'uTransparent',
       'uBursts',
       'uBurstWidth'
     ] as const);
@@ -667,6 +689,8 @@ const HalftoneReveal = ({
           ? 1
           : Math.min(1, (now - state.introStart) / 1000 / INTRO_SECONDS);
       gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
       gl.useProgram(viewProgram);
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, imageTexture);
@@ -696,6 +720,7 @@ const HalftoneReveal = ({
       gl.uniform1f(viewUniforms.uKey, state.key);
       gl.uniform1f(viewUniforms.uReverse, s.reverse ? 1 : 0);
       gl.uniform1f(viewUniforms.uIntro, 1 - (1 - introProgress) * (1 - introProgress));
+      gl.uniform1f(viewUniforms.uTransparent, s.transparent ? 1 : 0);
       gl.uniform4fv(viewUniforms.uBursts, burstData);
       gl.uniform1f(viewUniforms.uBurstWidth, Math.max(60, s.revealRadius * 0.9));
       gl.bindVertexArray(vao);
