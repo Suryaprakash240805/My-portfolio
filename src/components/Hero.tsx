@@ -26,7 +26,7 @@ import {
 } from 'motion/react';
 import type { MotionStyle, Transition } from 'motion/react';
 import { ArrowRightIcon, ArrowUpRightIcon } from 'lucide-react';
-import { PERSONAL_INFO } from '../data';
+import { CERTIFICATIONS, PERSONAL_INFO } from '../data';
 // @ts-ignore
 import cutoutPortrait from '../assets/images/my-pic-cutout.webp';
 
@@ -162,20 +162,12 @@ const BOOK_CARD = {
   folio: '01'
 };
 
-const LETTER_DATA: EditorialLetter = {
-  eyebrow: 'Engineering Dispatch',
-  greeting: 'Dear tomorrow,',
-  stamp: 'Built &\nVerified',
-  postmark: 'BLR · IN',
+const LETTER_DATA = {
+  eyebrow: 'Certifications',
+  stamp: 'Certified\n& Verified',
   seal: 'SP',
-  sealing: 'Sealed Dispatch',
-  counter: 'Note',
-  messages: [
-    'I build offline-first AI security tools that explain every risk decision clearly.',
-    'I design geospatial platforms where human experts validate every model prediction.',
-    'I optimize deep learning architectures to stay accurate under low-data constraints.',
-    'I pair disciplined CS fundamentals with scalable full-stack engineering.'
-  ]
+  sealing: 'Verified Credential',
+  counter: 'Cert'
 };
 
 /* ----------------------------- Contexts ----------------------------- */
@@ -717,7 +709,7 @@ const tomorrowLabel = () => {
 
 const pad = (value: number) => String(value).padStart(2, '0');
 
-const Envelope = ({ date }: { date: string }) => {
+const Envelope = ({ issuer, date }: { issuer: string; date: string }) => {
   const reduceMotion = useReduce();
   const timing = (delay: number, duration: number) =>
     reduceMotion ? { duration: 0 } : { delay, duration, ease: EASE };
@@ -755,7 +747,7 @@ const Envelope = ({ date }: { date: string }) => {
         animate={{ transform: 'scale(1) rotate(-12deg)', opacity: 1 }}
         transition={timing(2.75, 0.55)}
       >
-        <span>{LETTER_DATA.postmark}</span>
+        <span>{issuer}</span>
         <span className="ea-postmark-date">{date}</span>
       </m.span>
     </span>
@@ -773,7 +765,8 @@ const TomorrowLetter = () => {
   const onScreen = useHeroOnScreen();
 
   const timing = MOTION_CONFIG.letter;
-  const message = LETTER_DATA.messages[index];
+  const cert = CERTIFICATIONS[index];
+  const message = `${cert.name}\n(${cert.credentialId})`;
   const shown = reduceMotion ? message : message.slice(0, typed);
   const finished = shown.length === message.length;
   const swap = reduceMotion ? { duration: 0 } : { duration: 0.75, ease: EASE };
@@ -797,7 +790,7 @@ const TomorrowLetter = () => {
     } else {
       delay = timing.sealHold;
       step = () => {
-        setIndex((current) => (current + 1) % LETTER_DATA.messages.length);
+        setIndex((current) => (current + 1) % CERTIFICATIONS.length);
         setTyped(0);
         setStage('typing');
       };
@@ -822,9 +815,11 @@ const TomorrowLetter = () => {
       animate={started ? { clipPath: 'inset(-10% -10% 0% -10%)' } : undefined}
       transition={reveal(reduceMotion, MOTION_CONFIG.delays.pad, 1.15)}
     >
-      <p className="sr-only">{`${LETTER_DATA.greeting} ${LETTER_DATA.messages[0]}`}</p>
+      <p className="sr-only">
+        {CERTIFICATIONS.map((c) => `${c.name} by ${c.issuer} (${c.date})`).join('; ')}
+      </p>
 
-      <div aria-hidden className="ea-pad-inner">
+      <div className="ea-pad-inner">
         <AnimatePresence mode="wait" initial={false}>
           {stage !== 'sealing' ? (
             <m.div
@@ -836,17 +831,29 @@ const TomorrowLetter = () => {
               transition={swap}
             >
               <p className="ea-letter-eyebrow">{LETTER_DATA.eyebrow}</p>
-              <span className={cn('ea-letter-stamp', finished && 'is-ready', stage === 'pressing' && 'is-pressed')}>
+              <span aria-hidden className={cn('ea-letter-stamp', finished && 'is-ready', stage === 'pressing' && 'is-pressed')}>
                 {LETTER_DATA.stamp}
               </span>
-              <p className="ea-letter-greeting">{LETTER_DATA.greeting}</p>
-              <p className="ea-letter-field ea-letter-read">
+              <p className="ea-letter-greeting">
+                {cert.issuer} · {cert.date}
+              </p>
+              <p aria-hidden className="ea-letter-field ea-letter-read">
                 {shown}
                 {stage === 'typing' && !reduceMotion && <span className="ea-letter-caret" />}
               </p>
-              <p className="ea-letter-meta">
-                {LETTER_DATA.counter} {pad(index + 1)} / {pad(LETTER_DATA.messages.length)}
-              </p>
+              <div className="ea-letter-row">
+                <p className="ea-letter-meta">
+                  {LETTER_DATA.counter} {pad(index + 1)} / {pad(CERTIFICATIONS.length)}
+                </p>
+                <a
+                  href={cert.verificationUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="ea-link text-ea-accent text-[11px] font-medium tracking-[0.14em] uppercase"
+                >
+                  Verify ↗
+                </a>
+              </div>
             </m.div>
           ) : (
             <m.div
@@ -858,9 +865,9 @@ const TomorrowLetter = () => {
               transition={reduceMotion ? { duration: 0 } : { duration: 0.9, ease: [0.6, 0, 0.35, 1] }}
             >
               <p className="ea-letter-eyebrow">
-                {LETTER_DATA.sealing} · {tomorrowLabel()}
+                {LETTER_DATA.sealing} · {cert.issuer}
               </p>
-              <Envelope date={tomorrowLabel()} />
+              <Envelope issuer={cert.issuer} date={cert.date.replace('Issued ', '')} />
             </m.div>
           )}
         </AnimatePresence>
