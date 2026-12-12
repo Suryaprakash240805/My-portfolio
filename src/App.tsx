@@ -113,7 +113,9 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-6 h-[1px] bg-gradient-to-r from-transparent via-purple-900/40 dark:via-purple-900/40 light:via-purple-200 to-transparent" />
 
         {/* accredited Professional Solutions Credentials */}
-        <Certifications />
+        <GlyphPortal word="CERTIFICATIONS" focusChar="A" enterLabel="Enter Certifications" scrollLength={1.8} annotations>
+          <Certifications />
+        </GlyphPortal>
 
         {/* Section Divider */}
         <div className="max-w-7xl mx-auto px-6 h-[1px] bg-gradient-to-r from-transparent via-purple-900/40 dark:via-purple-900/40 light:via-purple-200 to-transparent" />
