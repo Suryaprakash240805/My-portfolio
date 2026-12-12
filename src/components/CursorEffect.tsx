@@ -5,6 +5,7 @@ export default function CursorEffect() {
   const [trail, setTrail] = useState({ x: 0, y: 0 });
   const [isHovered, setIsHovered] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
+  const [isInHero, setIsInHero] = useState(false);
   const [isMobile, setIsMobile] = useState(true);
 
   // Use values for smooth lagging animation
@@ -18,6 +19,8 @@ export default function CursorEffect() {
     const handleMouseMove = (e: MouseEvent) => {
       setPosition({ x: e.clientX, y: e.clientY });
       setIsVisible(true);
+      const target = e.target as Element | null;
+      setIsInHero(!!target?.closest("[data-slot='elias']"));
     };
 
     const handleMouseLeave = () => {
@@ -73,7 +76,7 @@ export default function CursorEffect() {
     return () => cancelAnimationFrame(animFrame);
   }, [position, isMobile, isVisible]);
 
-  if (isMobile || !isVisible) return null;
+  if (isMobile || !isVisible || isInHero) return null;
 
   return (
     <>

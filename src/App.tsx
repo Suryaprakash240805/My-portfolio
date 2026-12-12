@@ -64,9 +64,8 @@ export default function App() {
         ) : (
           <motion.div
             key="main"
-            initial={{ opacity: 0 }}
+            initial={{ opacity: 1 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 1.5, ease: 'easeOut' }}
             className="relative z-10 w-full"
           >
             {/* Sticky Global Navigation */}
