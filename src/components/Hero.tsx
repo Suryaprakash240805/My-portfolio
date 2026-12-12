@@ -11,7 +11,7 @@ import {
   useState,
   useSyncExternalStore
 } from 'react';
-import type { PointerEvent as ReactPointerEvent, SVGProps } from 'react';
+import type { MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent, SVGProps } from 'react';
 import {
   animate,
   AnimatePresence,
@@ -1016,7 +1016,7 @@ const FeaturedBook = () => {
     peek.set(0);
   };
 
-  const handleNavigateProjects = (e: React.MouseEvent<HTMLAnchorElement>) => {
+  const handleNavigateProjects = (e: ReactMouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
     const target = document.querySelector(BOOK_CARD.href);
     if (target) {
