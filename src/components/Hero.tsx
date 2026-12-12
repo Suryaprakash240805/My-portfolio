@@ -1209,8 +1209,8 @@ html.light .ea-hero {
 
 .ea-hero {
   --ea-gutter: 16px;
-  --ea-nav-h: 84px;
-  --ea-w: min(100cqw - 2 * var(--ea-gutter), 1440px);
+  --ea-nav-h: 64px;
+  --ea-w: min(100cqw - 2 * var(--ea-gutter), 1540px);
   container-type: inline-size;
   min-height: 100svh;
   padding-top: var(--ea-nav-h);
@@ -1222,7 +1222,7 @@ html.light .ea-hero {
 }
 
 @media (min-width: 1024px) {
-  .ea-hero { --ea-gutter: 40px; }
+  .ea-hero { --ea-gutter: 32px; }
 }
 
 .ea-wrap {
@@ -1681,21 +1681,21 @@ html.light .ea-envelope-flap-shape {
 
   .ea-stage {
     position: relative;
-    min-height: calc(var(--ea-w) * 600 / 1600 + 36px);
+    min-height: calc(var(--ea-w) * 620 / 1540 + 24px);
     padding: 0;
   }
 
   .ea-canvas {
-    --ea-u: max(min(100cqw / 1280, (100cqh - 36px) / 600), 100cqw / 1600);
+    --ea-u: max(min(100cqw / 1280, (100cqh - 16px) / 620), 100cqw / 1460);
     --ea-slack: max(0px, 100cqh - 650 * var(--ea-u));
-    --ea-head: calc(48 * var(--ea-u));
-    --ea-portrait-max: max(540 * var(--ea-u), 380px);
+    --ea-head: calc(46 * var(--ea-u));
+    --ea-portrait-max: max(730 * var(--ea-u), 600px);
 
-    --ea-portrait-left: max(100cqw - 1030 * var(--ea-u), 230px);
-    --ea-top: max(8 * var(--ea-u) + var(--ea-slack) * 0.14, 100cqh - var(--ea-portrait-max) - var(--ea-head));
+    --ea-portrait-left: max(100cqw - 980 * var(--ea-u), 260px);
+    --ea-top: max(4 * var(--ea-u) + var(--ea-slack) * 0.08, 100cqh - var(--ea-portrait-max) - var(--ea-head));
     --ea-portrait-h: min(100cqh - var(--ea-top) - var(--ea-head), var(--ea-portrait-max));
-    --ea-last-top: calc(var(--ea-top) + 236 * var(--ea-u));
-    --ea-last-base: calc(var(--ea-top) + 390 * var(--ea-u));
+    --ea-last-top: calc(var(--ea-top) + 252 * var(--ea-u));
+    --ea-last-base: calc(var(--ea-top) + 408 * var(--ea-u));
     position: absolute;
     inset: 0;
     display: block;
@@ -1752,14 +1752,14 @@ html.light .ea-envelope-flap-shape {
     top: calc(var(--ea-top) - 0.136em);
     left: -0.039em;
     margin: 0;
-    font-size: calc(295 * var(--ea-u));
+    font-size: calc(320 * var(--ea-u));
   }
 
   .ea-name-last {
     top: calc(var(--ea-last-top) - 0.136em);
     right: -0.05em;
     margin: 0;
-    font-size: calc(188 * var(--ea-u));
+    font-size: calc(198 * var(--ea-u));
   }
 
   .ea-figure::after { display: none; }
@@ -1767,24 +1767,24 @@ html.light .ea-envelope-flap-shape {
   .ea-pad {
     position: absolute;
     z-index: 1;
-    top: calc(var(--ea-last-base) + 14 * var(--ea-u));
-    left: calc(620 * var(--ea-u));
-    width: calc(100% - 620 * var(--ea-u));
-    height: calc(100% - var(--ea-last-base) - 14 * var(--ea-u));
+    top: calc(var(--ea-last-base) + 12 * var(--ea-u));
+    left: calc(600 * var(--ea-u));
+    width: calc(100% - 600 * var(--ea-u));
+    height: calc(100% - var(--ea-last-base) - 12 * var(--ea-u));
   }
 
   .ea-pad-inner {
     min-height: 0;
-    padding: calc(12 * var(--ea-u)) calc(14 * var(--ea-u)) 0
+    padding: calc(10 * var(--ea-u)) calc(12 * var(--ea-u)) calc(10 * var(--ea-u))
       max(
         110 * var(--ea-u),
-        var(--ea-portrait-left) + var(--ea-portrait-h) * 960 / 844 - 620 * var(--ea-u) + 14px + 18 * var(--ea-u)
+        var(--ea-portrait-left) + var(--ea-portrait-h) * 730 / 844 - 600 * var(--ea-u) + 14px + 18 * var(--ea-u)
       );
   }
 
   .ea-letter-sheet {
     padding: calc(20 * var(--ea-u)) calc(22 * var(--ea-u)) calc(16 * var(--ea-u));
-    border-radius: 12px 12px 0 0;
+    border-radius: 12px;
   }
 
   .ea-letter-eyebrow,
@@ -1801,7 +1801,7 @@ html.light .ea-envelope-flap-shape {
   }
 
   .ea-letter-greeting {
-    margin-top: calc(16 * var(--ea-u));
+    margin-top: calc(14 * var(--ea-u));
     font-size: max(13px, 16 * var(--ea-u));
   }
 
@@ -1824,32 +1824,32 @@ html.light .ea-envelope-flap-shape {
   .ea-intro {
     position: absolute;
     z-index: 3;
-    top: calc(var(--ea-last-top) + 38 * var(--ea-u));
+    top: calc(var(--ea-last-top) + 36 * var(--ea-u));
     left: 0;
-    width: calc(245 * var(--ea-u));
+    width: calc(275 * var(--ea-u));
   }
 
   .ea-intro-roles {
     gap: 0.4em 0.55em;
-    font-size: max(10px, 11 * var(--ea-u));
+    font-size: max(10.5px, 11.5 * var(--ea-u));
     letter-spacing: 0.15em;
     margin-bottom: calc(16 * var(--ea-u));
   }
 
   .ea-intro-headline {
-    font-size: max(18px, 24 * var(--ea-u));
+    font-size: max(20px, 27 * var(--ea-u));
     line-height: 1.12;
     margin-bottom: calc(22 * var(--ea-u));
   }
 
   .ea-intro-rule {
-    width: calc(52 * var(--ea-u));
+    width: calc(56 * var(--ea-u));
     margin-bottom: calc(22 * var(--ea-u));
   }
 
   .ea-intro-description {
-    max-width: calc(235 * var(--ea-u));
-    font-size: max(13.5px, 15 * var(--ea-u));
+    max-width: calc(265 * var(--ea-u));
+    font-size: max(14px, 16 * var(--ea-u));
     line-height: 1.55;
     text-wrap: pretty;
   }
@@ -1857,14 +1857,14 @@ html.light .ea-envelope-flap-shape {
   .ea-book {
     position: absolute;
     z-index: 1;
-    top: var(--ea-top);
+    top: calc(var(--ea-top) + 6 * var(--ea-u));
     right: 0;
-    width: calc(344 * var(--ea-u));
+    width: calc(368 * var(--ea-u));
   }
 
   .ea-book-frame {
     border-radius: calc(14 * var(--ea-u));
-    height: calc(200 * var(--ea-u));
+    height: calc(214 * var(--ea-u));
     aspect-ratio: auto;
   }
 
@@ -1873,14 +1873,14 @@ html.light .ea-envelope-flap-shape {
     margin-top: calc(8 * var(--ea-u));
   }
 
-  .ea-book-label { font-size: max(12px, 14 * var(--ea-u)); }
+  .ea-book-label { font-size: max(12.5px, 14.5 * var(--ea-u)); }
   .ea-book-topics { font-size: max(11px, 12.5 * var(--ea-u)); }
 
   .ea-socials {
     position: absolute;
     z-index: 3;
-    font-size: max(13px, 13 * var(--ea-u));
-    top: max(var(--ea-last-top) + 38 * var(--ea-u) + max(280 * var(--ea-u), 260px), 100% - 72 * var(--ea-u) - 36px);
+    font-size: max(13.5px, 14 * var(--ea-u));
+    top: max(var(--ea-last-top) + 36 * var(--ea-u) + max(290 * var(--ea-u), 270px), 100% - 64 * var(--ea-u) - 32px);
     left: 0;
   }
 }
@@ -2098,10 +2098,10 @@ html.light .ea-envelope-flap-shape {
 }
 
 .ea-book-title {
-  font-size: 9cqh;
+  font-size: 7.4cqh;
   font-weight: 900;
-  line-height: 0.92;
-  letter-spacing: -0.02em;
+  line-height: 0.94;
+  letter-spacing: -0.025em;
   text-transform: uppercase;
 }
 
@@ -2289,7 +2289,7 @@ export default function Hero({ onDownloadCV }: HeroProps) {
                   <m.img
                     src={cutoutPortrait}
                     alt={PERSONAL_INFO.name}
-                    width={960}
+                    width={730}
                     height={844}
                     fetchPriority="high"
                     decoding="async"
@@ -2306,7 +2306,7 @@ export default function Hero({ onDownloadCV }: HeroProps) {
                     <m.img
                       src={cutoutPortrait}
                       alt=""
-                      width={960}
+                      width={730}
                       height={844}
                       decoding="async"
                       className="ea-portrait ea-ink-portrait"
