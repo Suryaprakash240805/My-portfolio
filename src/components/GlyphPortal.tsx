@@ -138,7 +138,6 @@ export default function GlyphPortal({
     const canvas = document.createElement("canvas");
     const context = canvas.getContext("2d", { willReadFrequently: true });
     let disposed = false, raf = 0, dirty = true, active = true, ready = false;
-    const mountedAt = performance.now();
     let browserFrameSeen = false, stalled = false;
     let W = 1, H = 1, travel = 1, startScale = 1, endScale = 1;
     let center = { x: 0, y: 0 }, target: Ink | null = null;
@@ -257,7 +256,7 @@ export default function GlyphPortal({
       section.style.setProperty("--gp-caption", String(1 - smooth(0.01, 0.16, p)));
       section.style.setProperty("--gp-reveal", String(isStatic ? 1 : smooth(0.76, 0.9, p)));
       section.style.setProperty("--gp-field-scale", String(1 + .16 * smooth(0, .82, p)));
-      section.style.setProperty("--gp-field-darken", String(isStatic ? 1 : smooth(0.18, 0.72, p)));
+      section.style.setProperty("--gp-field-darken", String(isStatic ? 0 : smooth(0.18, 0.72, p)));
       section.style.setProperty("--gp-caption-hit", p < 0.08 ? "auto" : "none");
       section.dataset.gpEntered = String(p >= 0.88);
       section.dataset.gpProgress = p.toFixed(5);
@@ -297,7 +296,7 @@ export default function GlyphPortal({
       raf = 0;
       if (disposed) return;
       if (time !== undefined && !browserFrameSeen) {
-        browserFrameSeen = true; stalled ||= performance.now() - mountedAt > 2500; dirty = true;
+        browserFrameSeen = true; dirty = true;
       }
       if (dirty) { dirty = false; layout(); }
       if (ready) paint(position());
