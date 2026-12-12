@@ -25,7 +25,7 @@ import {
   useTransform
 } from 'motion/react';
 import type { MotionStyle, Transition } from 'motion/react';
-import { ArrowRightIcon, ArrowUpRightIcon } from 'lucide-react';
+import { ArrowUpRightIcon, Github, Linkedin, Mail } from 'lucide-react';
 import { CERTIFICATIONS, PERSONAL_INFO } from '../data';
 // @ts-ignore
 import cutoutPortrait from '../assets/images/my-pic-cutout.webp';
@@ -637,62 +637,41 @@ const AuthorIntro = () => {
   );
 };
 
-const SocialLinks = ({ onDownloadCV }: { onDownloadCV: () => void }) => {
+const SocialLinks = () => {
   const reduceMotion = useReduce();
   const started = useIntroStarted();
-  const enter = (step: number) => reveal(reduceMotion, MOTION_CONFIG.delays.socials + step * 0.07, 0.8);
+  const enter = (step: number) => reveal(reduceMotion, MOTION_CONFIG.delays.socials + step * 0.08, 0.8);
 
-  const links: EditorialSocialLink[] = [
-    { label: 'GitHub', href: PERSONAL_INFO.github },
-    { label: 'LinkedIn', href: PERSONAL_INFO.linkedin },
-    { label: 'Email', href: `mailto:${PERSONAL_INFO.email}` },
-    { label: 'CV', onClick: onDownloadCV }
+  const links = [
+    { label: 'GitHub', href: PERSONAL_INFO.github, icon: Github, external: true },
+    { label: 'LinkedIn', href: PERSONAL_INFO.linkedin, icon: Linkedin, external: true },
+    { label: 'Email Contact', href: `mailto:${PERSONAL_INFO.email}`, icon: Mail, external: false }
   ];
 
   return (
-    <ul
-      aria-label="Social links"
-      className="ea-socials text-ea-ink flex items-center gap-2.5 text-[14px] lg:gap-2 lg:text-[13px]"
-    >
-      {links.map((link, index) => (
-        <Fragment key={link.label}>
-          {index > 0 && (
-            <m.li
-              aria-hidden
-              className="text-ea-accent"
-              initial={{ opacity: 0 }}
-              animate={started ? { opacity: 1 } : undefined}
-              transition={enter(index * 2 - 1)}
-            >
-              /
-            </m.li>
-          )}
+    <ul aria-label="Social links" className="ea-socials flex items-center gap-4">
+      {links.map((link, index) => {
+        const Icon = link.icon;
+        return (
           <m.li
+            key={link.label}
             initial={{ opacity: 0, transform: 'translateY(8px)' }}
             animate={started ? { opacity: 1, transform: 'translateY(0px)' } : undefined}
-            transition={enter(index * 2)}
+            transition={enter(index)}
           >
-            {link.href ? (
-              <a
-                href={link.href}
-                target={link.href.startsWith('mailto:') ? undefined : '_blank'}
-                rel={link.href.startsWith('mailto:') ? undefined : 'noreferrer'}
-                className="ea-link inline-flex min-h-10 items-center"
-              >
-                {link.label}
-              </a>
-            ) : (
-              <button
-                type="button"
-                onClick={link.onClick}
-                className="ea-link inline-flex min-h-10 items-center cursor-pointer bg-transparent border-0 p-0 text-inherit font-inherit"
-              >
-                {link.label}
-              </button>
-            )}
+            <a
+              href={link.href}
+              target={link.external ? '_blank' : undefined}
+              rel={link.external ? 'noreferrer' : undefined}
+              title={link.label}
+              aria-label={link.label}
+              className="inline-flex p-2.5 rounded-xl bg-zinc-900/60 dark:bg-zinc-900/60 light:bg-white border border-white/10 dark:border-white/10 light:border-zinc-300 text-zinc-400 dark:text-zinc-400 light:text-zinc-600 hover:text-cyan-400 hover:border-cyan-500/30 hover:-translate-y-1 transition-all shadow-sm"
+            >
+              <Icon className="w-5 h-5" />
+            </a>
           </m.li>
-        </Fragment>
-      ))}
+        );
+      })}
     </ul>
   );
 };
@@ -2153,7 +2132,7 @@ html.light .ea-envelope-flap-shape {
 }
 `;
 
-export default function Hero({ onDownloadCV }: HeroProps) {
+export default function Hero({ onDownloadCV: _onDownloadCV }: HeroProps) {
   const [opened, setOpened] = useState(false);
   const [spotReady, setSpotReady] = useState(false);
   const [onScreen, setOnScreen] = useState(true);
@@ -2341,7 +2320,7 @@ export default function Hero({ onDownloadCV }: HeroProps) {
                 <TomorrowLetter />
                 <FeaturedBook />
               </OnScreenContext.Provider>
-              <SocialLinks onDownloadCV={onDownloadCV} />
+              <SocialLinks />
             </m.div>
           </div>
         </IntroContext.Provider>
