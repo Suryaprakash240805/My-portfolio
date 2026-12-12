@@ -6,6 +6,7 @@ import SoftAurora from './components/SoftAurora';
 import IntroScreen from './components/IntroScreen';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import GlyphPortal from './components/GlyphPortal';
 import About from './components/About';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
@@ -72,7 +73,7 @@ export default function App() {
             <Navbar onDownloadCV={handleOpenResume} />
 
       {/* Main Sections Body */}
-      <main className="relative z-10 w-full overflow-hidden">
+      <main className="relative z-10 w-full overflow-x-clip">
         {/* Hero Section Container */}
         <Hero onDownloadCV={handleOpenResume} />
 
@@ -80,25 +81,33 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-6 h-[1px] bg-gradient-to-r from-transparent via-cyan-900/40 dark:via-cyan-900/40 light:via-cyan-200 to-transparent" />
 
         {/* About Profile Block */}
-        <About />
+        <GlyphPortal word="ABOUT" enterLabel="Enter About" scrollLength={1.8} annotations>
+          <About />
+        </GlyphPortal>
 
         {/* Section Divider */}
         <div className="max-w-7xl mx-auto px-6 h-[1px] bg-gradient-to-r from-transparent via-cyan-900/40 dark:via-cyan-900/40 light:via-cyan-200 to-transparent" />
 
         {/* Technical Skills Tabs Track */}
-        <Skills />
+        <GlyphPortal word="SKILLS" enterLabel="Enter Skills" scrollLength={1.8} annotations>
+          <Skills />
+        </GlyphPortal>
 
         {/* Section Divider */}
         <div className="max-w-7xl mx-auto px-6 h-[1px] bg-gradient-to-r from-transparent via-cyan-900/40 dark:via-cyan-900/40 light:via-cyan-200 to-transparent" />
 
         {/* In-Production Projects Showcase filter card matrix */}
-        <Projects />
+        <GlyphPortal word="PROJECTS" enterLabel="Enter Projects" scrollLength={1.8} annotations>
+          <Projects />
+        </GlyphPortal>
 
         {/* Section Divider */}
         <div className="max-w-7xl mx-auto px-6 h-[1px] bg-gradient-to-r from-transparent via-purple-900/40 dark:via-purple-900/40 light:via-purple-200 to-transparent" />
 
         {/* Academic Foundation Timeline */}
-        <Education />
+        <GlyphPortal word="EDUCATION" enterLabel="Enter Education" scrollLength={1.8} annotations>
+          <Education />
+        </GlyphPortal>
 
         {/* Section Divider */}
         <div className="max-w-7xl mx-auto px-6 h-[1px] bg-gradient-to-r from-transparent via-purple-900/40 dark:via-purple-900/40 light:via-purple-200 to-transparent" />
@@ -110,13 +119,17 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-6 h-[1px] bg-gradient-to-r from-transparent via-purple-900/40 dark:via-purple-900/40 light:via-purple-200 to-transparent" />
 
         {/* Key Honors awards hackathons */}
-        <Achievements />
+        <GlyphPortal word="ACHIEVEMENTS" enterLabel="Enter Achievements" scrollLength={1.8} annotations>
+          <Achievements />
+        </GlyphPortal>
 
         {/* Section Divider */}
         <div className="max-w-7xl mx-auto px-6 h-[1px] bg-gradient-to-r from-transparent via-cyan-900/60 dark:via-cyan-900/60 light:via-cyan-300 to-transparent" />
 
         {/* Recruiter connection portal with validators */}
-        <Contact />
+        <GlyphPortal word="CONTACT" enterLabel="Enter Contact" scrollLength={1.8} annotations>
+          <Contact />
+        </GlyphPortal>
       </main>
 
       {/* Interactive Global Footer node */}
