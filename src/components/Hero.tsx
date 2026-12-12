@@ -1534,6 +1534,19 @@ html.light .ea-hero {
   text-transform: uppercase;
 }
 
+.ea-letter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: auto;
+}
+
+.ea-letter-row .ea-letter-meta {
+  margin-top: 0;
+}
+
 .ea-letter-envelope-view {
   align-items: center;
   justify-content: center;
