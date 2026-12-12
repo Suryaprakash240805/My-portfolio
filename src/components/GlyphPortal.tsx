@@ -131,7 +131,7 @@ export default function GlyphPortal({
     const glyph = section.querySelector<SVGTextElement>("[data-gp-glyph]")!;
     const marks = section.querySelector<SVGGElement>("[data-gp-marks]")!;
     const choices = section.querySelector<HTMLElement>("[data-gp-choices]")!;
-    const buttons = Array.from(choices.querySelectorAll<HTMLButtonElement>("button"));
+    const buttons = Array.from<HTMLButtonElement>(choices.querySelectorAll("button"));
     const picker = section.querySelector<HTMLSelectElement>("[data-gp-select]")!;
     const root = scrollParent(section);
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -215,7 +215,7 @@ export default function GlyphPortal({
         button.tabIndex = selected ? 0 : -1;
       }
       if (picker.value !== "") picker.value = String(target?.index ?? -1);
-      for (const option of Array.from(picker.options)) {
+      for (const option of Array.from<HTMLOptionElement>(picker.options)) {
         option.disabled = option.value === "" || !candidates.some((candidate) => candidate.index === Number(option.value));
       }
       const u = 1 / startScale;
