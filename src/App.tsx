@@ -81,7 +81,7 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-6 h-[1px] bg-gradient-to-r from-transparent via-cyan-900/40 dark:via-cyan-900/40 light:via-cyan-200 to-transparent" />
 
         {/* About Profile Block */}
-        <GlyphPortal word="ABOUT" enterLabel="Enter About" scrollLength={1.8} annotations>
+        <GlyphPortal word="ABOUT" focusChar="O" enterLabel="Enter About" scrollLength={1.8} annotations>
           <About />
         </GlyphPortal>
 
@@ -89,7 +89,7 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-6 h-[1px] bg-gradient-to-r from-transparent via-cyan-900/40 dark:via-cyan-900/40 light:via-cyan-200 to-transparent" />
 
         {/* Technical Skills Tabs Track */}
-        <GlyphPortal word="SKILLS" enterLabel="Enter Skills" scrollLength={1.8} annotations>
+        <GlyphPortal word="SKILLS" focusChar="I" enterLabel="Enter Skills" scrollLength={1.8} annotations>
           <Skills />
         </GlyphPortal>
 
@@ -97,7 +97,7 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-6 h-[1px] bg-gradient-to-r from-transparent via-cyan-900/40 dark:via-cyan-900/40 light:via-cyan-200 to-transparent" />
 
         {/* In-Production Projects Showcase filter card matrix */}
-        <GlyphPortal word="PROJECTS" enterLabel="Enter Projects" scrollLength={1.8} annotations>
+        <GlyphPortal word="PROJECTS" focusChar="J" enterLabel="Enter Projects" scrollLength={1.8} annotations>
           <Projects />
         </GlyphPortal>
 
@@ -105,7 +105,7 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-6 h-[1px] bg-gradient-to-r from-transparent via-purple-900/40 dark:via-purple-900/40 light:via-purple-200 to-transparent" />
 
         {/* Academic Foundation Timeline */}
-        <GlyphPortal word="EDUCATION" enterLabel="Enter Education" scrollLength={1.8} annotations>
+        <GlyphPortal word="EDUCATION" focusChar="A" enterLabel="Enter Education" scrollLength={1.8} annotations>
           <Education />
         </GlyphPortal>
 
@@ -119,7 +119,7 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-6 h-[1px] bg-gradient-to-r from-transparent via-purple-900/40 dark:via-purple-900/40 light:via-purple-200 to-transparent" />
 
         {/* Key Honors awards hackathons */}
-        <GlyphPortal word="ACHIEVEMENTS" enterLabel="Enter Achievements" scrollLength={1.8} annotations>
+        <GlyphPortal word="ACHIEVEMENTS" focusChar="M" enterLabel="Enter Achievements" scrollLength={1.8} annotations>
           <Achievements />
         </GlyphPortal>
 
@@ -127,7 +127,7 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-6 h-[1px] bg-gradient-to-r from-transparent via-cyan-900/60 dark:via-cyan-900/60 light:via-cyan-300 to-transparent" />
 
         {/* Recruiter connection portal with validators */}
-        <GlyphPortal word="CONTACT" enterLabel="Enter Contact" scrollLength={1.8} annotations>
+        <GlyphPortal word="CONTACT" focusChar="T" enterLabel="Enter Contact" scrollLength={1.8} annotations>
           <Contact />
         </GlyphPortal>
       </main>

@@ -257,6 +257,7 @@ export default function GlyphPortal({
       section.style.setProperty("--gp-caption", String(1 - smooth(0.01, 0.16, p)));
       section.style.setProperty("--gp-reveal", String(isStatic ? 1 : smooth(0.76, 0.9, p)));
       section.style.setProperty("--gp-field-scale", String(1 + .16 * smooth(0, .82, p)));
+      section.style.setProperty("--gp-field-darken", String(isStatic ? 1 : smooth(0.18, 0.72, p)));
       section.style.setProperty("--gp-caption-hit", p < 0.08 ? "auto" : "none");
       section.dataset.gpEntered = String(p >= 0.88);
       section.dataset.gpProgress = p.toFixed(5);
@@ -336,7 +337,6 @@ export default function GlyphPortal({
       const next = candidates.find((candidate) => candidate.index === Number(picker.value));
       if (next) { select(next); paint(position()); }
     };
-    choices.addEventListener("pointerover", choose);
     choices.addEventListener("click", choose);
     choices.addEventListener("focusin", choose);
     choices.addEventListener("keydown", navigate);
@@ -365,7 +365,6 @@ export default function GlyphPortal({
       window.removeEventListener("resize", resize);
       window.visualViewport?.removeEventListener("resize", resize);
       motion.removeEventListener("change", resize);
-      choices.removeEventListener("pointerover", choose);
       choices.removeEventListener("click", choose);
       choices.removeEventListener("focusin", choose);
       choices.removeEventListener("keydown", navigate);
@@ -377,8 +376,8 @@ export default function GlyphPortal({
     <section ref={sectionRef} id={uid} className={className} aria-label={text}
       style={{ "--gp-length": length, "--gp-characters": Array.from(text).length, ...style } as CSSProperties}>
       <style>{`
-        ${q}{--gp-paper:transparent;--gp-ink:#94a3b8;--gp-field:rgba(7,9,14,0.82);--gp-foreground:#e2e8f0;--gp-portal-bg:radial-gradient(circle at 20% 18%, rgba(34,211,238,0.28), transparent 40%), radial-gradient(circle at 82% 24%, rgba(168,85,247,0.28), transparent 42%), radial-gradient(circle at 48% 80%, rgba(56,189,248,0.16), transparent 48%), linear-gradient(135deg, rgba(6,7,10,0.92) 0%, rgba(14,17,23,0.88) 50%, rgba(7,9,14,0.94) 100%);position:relative;isolation:isolate;background:var(--gp-paper);color:var(--gp-ink);font-family:var(--font-sans, Arial, sans-serif);}
-        html.light ${q}{--gp-paper:transparent;--gp-ink:#475569;--gp-field:rgba(243,245,248,0.9);--gp-foreground:#1e293b;--gp-portal-bg:radial-gradient(circle at 20% 18%, rgba(14,165,233,0.22), transparent 42%), radial-gradient(circle at 82% 24%, rgba(168,85,247,0.18), transparent 42%), linear-gradient(135deg, rgba(243,245,248,0.94) 0%, rgba(255,255,255,0.92) 50%, rgba(241,245,249,0.96) 100%);}
+        ${q}{--gp-paper:transparent;--gp-ink:#cbd5e1;--gp-field:rgba(7,9,14,0.86);--gp-foreground:#e2e8f0;--gp-letter-bg:linear-gradient(135deg, #22d3ee 0%, #38bdf8 48%, #c084fc 100%);--gp-portal-bg:radial-gradient(circle at 20% 18%, rgba(34,211,238,0.22), transparent 40%), radial-gradient(circle at 82% 24%, rgba(168,85,247,0.22), transparent 42%), radial-gradient(circle at 48% 80%, rgba(56,189,248,0.14), transparent 48%), linear-gradient(135deg, rgba(6,7,10,0.92) 0%, rgba(14,17,23,0.88) 50%, rgba(7,9,14,0.94) 100%);position:relative;isolation:isolate;background:var(--gp-paper);color:var(--gp-ink);font-family:var(--font-sans, Arial, sans-serif);}
+        html.light ${q}{--gp-paper:transparent;--gp-ink:#334155;--gp-field:rgba(243,245,248,0.92);--gp-foreground:#1e293b;--gp-letter-bg:linear-gradient(135deg, #0891b2 0%, #0284c7 50%, #7e22ce 100%);--gp-portal-bg:radial-gradient(circle at 20% 18%, rgba(14,165,233,0.18), transparent 42%), radial-gradient(circle at 82% 24%, rgba(168,85,247,0.16), transparent 42%), linear-gradient(135deg, rgba(243,245,248,0.94) 0%, rgba(255,255,255,0.92) 50%, rgba(241,245,249,0.96) 100%);}
         ${q}>[data-gp-viewport]{position:absolute;inset:0 auto auto 0;height:100vh;height:100svh;width:0;pointer-events:none;visibility:hidden;}
         ${q} [data-gp-pin]{position:relative;height:var(--gp-height,100svh);overflow:clip;isolation:isolate;container-type:size;}
         ${q} [data-gp-field]{position:absolute;inset:0;background:var(--gp-field);opacity:0;pointer-events:none;}
@@ -430,9 +429,18 @@ export default function GlyphPortal({
                 position: "absolute",
                 inset: 0,
                 transform: "scale(var(--gp-field-scale,1))",
-                background: "var(--gp-portal-bg)"
+                background: "var(--gp-letter-bg)"
               }}
-            />
+            >
+              <div
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  background: "var(--gp-portal-bg)",
+                  opacity: "var(--gp-field-darken, 0)"
+                }}
+              />
+            </div>
           )}
         </div>
         <svg data-gp-art aria-hidden="true" focusable="false">
