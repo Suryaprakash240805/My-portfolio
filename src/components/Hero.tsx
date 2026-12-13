@@ -1693,8 +1693,8 @@ html.light .ea-envelope-flap-shape {
     --ea-portrait-left: max(100cqw - 980 * var(--ea-u), 260px);
     --ea-top: max(4 * var(--ea-u) + var(--ea-slack) * 0.08, 100cqh - var(--ea-portrait-max) - var(--ea-head));
     --ea-portrait-h: min(100cqh - var(--ea-top) - var(--ea-head), var(--ea-portrait-max));
-    --ea-last-top: calc(var(--ea-top) + 252 * var(--ea-u));
-    --ea-last-base: calc(var(--ea-top) + 408 * var(--ea-u));
+    --ea-last-top: calc(var(--ea-top) + 234 * var(--ea-u));
+    --ea-last-base: calc(var(--ea-top) + 378 * var(--ea-u));
     position: absolute;
     inset: 0;
     display: block;
@@ -1751,14 +1751,14 @@ html.light .ea-envelope-flap-shape {
     top: calc(var(--ea-top) - 0.136em);
     left: -0.039em;
     margin: 0;
-    font-size: calc(320 * var(--ea-u));
+    font-size: calc(285 * var(--ea-u));
   }
 
   .ea-name-last {
     top: calc(var(--ea-last-top) - 0.136em);
     right: -0.05em;
     margin: 0;
-    font-size: calc(198 * var(--ea-u));
+    font-size: calc(192 * var(--ea-u));
   }
 
   .ea-figure::after { display: none; }
@@ -1856,14 +1856,14 @@ html.light .ea-envelope-flap-shape {
   .ea-book {
     position: absolute;
     z-index: 1;
-    top: calc(var(--ea-top) + 6 * var(--ea-u));
+    top: calc(var(--ea-top) + 4 * var(--ea-u));
     right: 0;
-    width: calc(368 * var(--ea-u));
+    width: calc(340 * var(--ea-u));
   }
 
   .ea-book-frame {
     border-radius: calc(14 * var(--ea-u));
-    height: calc(214 * var(--ea-u));
+    height: calc(192 * var(--ea-u));
     aspect-ratio: auto;
   }
 
